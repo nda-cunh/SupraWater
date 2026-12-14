@@ -471,7 +471,7 @@ class WaterView
 	def Open(type: TypeOpen = SIMPLE)
 		var line = getline('.')
 		if line[-1] == '/'
-			const path: string = this.path .. '/' .. line
+			const path: string = (this.path == '/' ? '' : this.path) .. '/' .. line
 			if type != SIMPLE
 				this.clipboard.Clear()
 			endif
